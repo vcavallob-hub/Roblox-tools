@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Tools | Utilidades para Jugadores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050507;
+            --accent: #00a2ff;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Fondo Animado sutil */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, #1e293b 0%, #050507 80%);
+            z-index: -1;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 162, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00a2ff 0%, #0072ff 100%);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 162, 255, 0.4);
+        }
+
+        input {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid var(--card-border) !important;
+            transition: all 0.3s;
+        }
+        input:focus {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 2px rgba(0, 162, 255, 0.2);
+        }
+
+        .hidden-view { display: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.5s ease forwards; }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 glass border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showView('main-menu')">
+                <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
+                </svg>
+                <span class="text-xl font-extrabold tracking-tighter uppercase">Roblox<span class="text-blue-500">Tools</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+                <a href="#" onclick="showView('main-menu')" class="hover:text-white transition">Inicio</a>
+                <a href="#about" class="hover:text-white transition">Sobre nosotros</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- VISTA PRINCIPAL -->
+    <div id="main-menu" class="view-container animate-fade">
+        <header class="max-w-7xl mx-auto px-6 py-20 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-white">
+                El arsenal del <span class="text-blue-500">Jugador</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                Herramientas técnicas gratuitas diseñadas para optimizar tus intercambios, ahorros y gestión en el ecosistema de Roblox.
+            </p>
+        </header>
+
+        <section class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pb-20">
+            <!-- Tarjetas de Herramientas -->
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('tax-calc')">
+                <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Impuestos Robux</h3>
+                <p class="text-gray-500 text-sm">Calcula el 30% de comisión oficial de forma instantánea.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('item-calc')">
+                <div class="w-12 h-12 bg-purple-500/10 rounded-2xl flex items-center justify-center mb-6 text-purple-500 group-hover:bg-purple-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Valor de Objetos</h3>
+                <p class="text-gray-500 text-sm">Suma múltiples Limiteds para valorar tus Trades.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('time-goal-calc')">
+                <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center mb-6 text-green-500 group-hover:bg-green-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Meta de Ahorro</h3>
+                <p class="text-gray-500 text-sm">Proyecta cuánto tiempo necesitas para tu próximo item.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('devex-calc')">
+                <div class="w-12 h-12 bg-yellow-500/10 rounded-2xl flex items-center justify-center mb-6 text-yellow-500 group-hover:bg-yellow-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M12 16V15m0 1v-8"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Conversor DevEx</h3>
+                <p class="text-gray-400 text-sm text-gray-500">Convierte Robux a USD con la tasa oficial.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('pct-calc')">
+                <div class="w-12 h-12 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6 text-red-500 group-hover:bg-red-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Porcentaje Robux</h3>
+                <p class="text-gray-500 text-sm">Extrae porcentajes personalizados para repartos o grupos.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('don-calc')">
+                <div class="w-12 h-12 bg-pink-500/10 rounded-2xl flex items-center justify-center mb-6 text-pink-500 group-hover:bg-pink-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Donaciones</h3>
+                <p class="text-gray-500 text-sm">Calcula lo que llega al destinatario final.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('custom-conv')">
+                <div class="w-12 h-12 bg-orange-500/10 rounded-2xl flex items-center justify-center mb-6 text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Conversor Libre</h3>
+                <p class="text-gray-500 text-sm">Convierte usando tu propia tasa de cambio.</p>
+            </div>
+
+            <div class="glass p-8 rounded-3xl tool-card group" onclick="openTool('time-unit-calc')">
+                <div class="w-12 h-12 bg-cyan-500/10 rounded-2xl flex items-center justify-center mb-6 text-cyan-500 group-hover:bg-cyan-500 group-hover:text-white transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Unidades de Tiempo</h3>
+                <p class="text-gray-500 text-sm">Conversión precisa entre H, M y S para scripts o eventos.</p>
+            </div>
+        </section>
+
+        <!-- Sección SOBRE -->
+        <section id="about" class="max-w-4xl mx-auto px-6 py-20">
+            <div class="glass p-10 rounded-[2rem] text-center border-blue-500/20">
+                <h2 class="text-3xl font-bold mb-6">Sobre Roblox Tools</h2>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Somos una plataforma independiente que ofrece utilidades matemáticas para la comunidad de Roblox. Nuestra misión es facilitar los cálculos complejos que el juego no muestra directamente, como los impuestos de ventas o las proyecciones de ahorro. Todas nuestras herramientas son 100% gratuitas y no requieren registro.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <span class="bg-white/5 px-4 py-2 rounded-full text-xs font-semibold text-blue-400">Sin Anuncios</span>
+                    <span class="bg-white/5 px-4 py-2 rounded-full text-xs font-semibold text-purple-400">Sin Registro</span>
+                    <span class="bg-white/5 px-4 py-2 rounded-full text-xs font-semibold text-green-400">100% Preciso</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VISTA HERRAMIENTA -->
+    <div id="tool-view" class="view-container hidden-view max-w-2xl mx-auto px-6 py-12 animate-fade">
+        <button onclick="showView('main-menu')" class="flex items-center text-gray-400 hover:text-white mb-8 transition group font-bold">
+            <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            VOLVER AL MENÚ
+        </button>
+
+        <div id="tool-content" class="glass p-10 rounded-[2.5rem] border-white/10 shadow-2xl">
+            <!-- Dinámico -->
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="border-t border-white/5 mt-10 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-600 text-sm">&copy; 2024 Roblox Tools. Plataforma de herramientas creada por y para jugadores.</p>
+            <p class="text-gray-700 text-[10px] mt-4 uppercase tracking-widest">Aviso: No estamos afiliados, asociados ni patrocinados por Roblox Corporation.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showView(id) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.add('hidden-view'));
+            const view = document.getElementById(id);
+            view.classList.remove('hidden-view');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openTool(type) {
+            const container = document.getElementById('tool-content');
+            showView('tool-view');
+
+            const inputClass = "w-full p-4 rounded-2xl mb-4 text-white font-semibold text-lg focus:outline-none";
+            const btnClass = "w-full btn-primary py-4 rounded-2xl font-bold text-white uppercase tracking-wider mb-6";
+            const resBoxClass = "hidden mt-4 p-6 bg-white/5 rounded-3xl border border-white/5 text-center animate-fade";
+
+            switch(type) {
+                case 'tax-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-2">Calculadora de Robux</h2>
+                        <p class="text-blue-400/60 mb-8 font-medium">Impuesto estándar del 30%</p>
+                        <input type="number" id="tax-in" placeholder="Ingresa cantidad..." class="${inputClass}">
+                        <p id="err-tax" class="text-red-500 text-xs mb-2 hidden">Introduce un número válido</p>
+                        <button onclick="doTax()" class="${btnClass}">Calcular Ganancia</button>
+                        <div id="res-tax" class="${resBoxClass}">
+                            <p class="text-gray-400 text-sm mb-1 uppercase tracking-tighter">Recibirás netos:</p>
+                            <p id="res-tax-val" class="text-5xl font-black text-blue-500">0</p>
+                        </div>`;
+                    break;
+
+                case 'item-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-6">Valor de Objetos</h2>
+                        <div id="item-list" class="space-y-4 mb-6">
+                            <input type="number" class="item-val ${inputClass} mb-0" placeholder="Valor del Limited 1">
+                        </div>
+                        <button onclick="addItem()" class="text-purple-400 font-bold text-sm mb-8 block">+ AÑADIR OTRO OBJETO</button>
+                        <button onclick="doItems()" class="${btnClass} bg-purple-600">Calcular Valor Total</button>
+                        <div id="res-items" class="${resBoxClass}">
+                            <p id="res-items-val" class="text-5xl font-black text-purple-500">0</p>
+                        </div>`;
+                    break;
+
+                case 'time-goal-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-6">Meta de Ahorro</h2>
+                        <input type="number" id="goal-val" placeholder="Meta total Robux" class="${inputClass}">
+                        <input type="number" id="daily-val" placeholder="Ganancia diaria" class="${inputClass}">
+                        <p id="err-goal" class="text-red-500 text-xs mb-2 hidden">Datos inválidos</p>
+                        <button onclick="doGoal()" class="${btnClass} bg-green-600">Calcular Días</button>
+                        <div id="res-goal" class="${resBoxClass}">
+                            <p id="res-goal-val" class="text-5xl font-black text-green-500">0</p>
+                            <p class="text-gray-500 text-sm mt-2">DÍAS ESTIMADOS</p>
+                        </div>`;
+                    break;
+
+                case 'devex-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-2 text-yellow-500">Conversor DevEx</h2>
+                        <p class="text-gray-500 mb-8 text-sm italic">Cálculo basado en $0.0035 / R$</p>
+                        <input type="number" id="dev-in" placeholder="Cantidad de Robux" class="${inputClass}">
+                        <button onclick="doDevEx()" class="${btnClass} bg-yellow-600">Convertir a Dólares</button>
+                        <div id="res-dev" class="${resBoxClass}">
+                            <p id="res-dev-val" class="text-5xl font-black text-yellow-500">$0.00</p>
+                        </div>`;
+                    break;
+
+                case 'pct-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-6">Porcentaje Robux</h2>
+                        <input type="number" id="pct-amount" placeholder="Cantidad Total" class="${inputClass}">
+                        <input type="number" id="pct-val" placeholder="Porcentaje (%)" class="${inputClass}">
+                        <p id="err-pct" class="text-red-400 text-xs hidden">Revisa los datos</p>
+                        <button onclick="doPct()" class="${btnClass} bg-red-600">Obtener Resultado</button>
+                        <div id="res-pct" class="${resBoxClass}">
+                            <p id="res-pct-val" class="text-5xl font-black text-red-500">0</p>
+                        </div>`;
+                    break;
+
+                case 'don-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-6">Donaciones</h2>
+                        <input type="number" id="don-amount" placeholder="Monto donado" class="${inputClass}">
+                        <input type="number" id="don-fee" placeholder="Comisión % (ej. 30)" class="${inputClass}" value="30">
+                        <button onclick="doDon()" class="${btnClass} bg-pink-600">Ver Resultado Final</button>
+                        <div id="res-don" class="${resBoxClass} border-pink-500/20 text-left">
+                            <p class="text-[10px] text-gray-500 mb-2 uppercase tracking-widest">Detalle del cálculo:</p>
+                            <p id="don-formula" class="text-pink-300/80 font-mono text-xs mb-4"></p>
+                            <p class="text-sm text-gray-400">Total recibido:</p>
+                            <p id="res-don-val" class="text-5xl font-black text-pink-500">0</p>
+                        </div>`;
+                    break;
+
+                case 'custom-conv':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-6">Conversor Personal</h2>
+                        <input type="number" id="conv-amount" placeholder="Cantidad" class="${inputClass}">
+                        <input type="number" id="conv-rate" step="0.0001" placeholder="Tasa (ej: 0.01)" class="${inputClass}">
+                        <button onclick="doConv()" class="${btnClass} bg-orange-600 text-black">Procesar Cambio</button>
+                        <div id="res-conv" class="${resBoxClass}">
+                            <p id="res-conv-val" class="text-5xl font-black text-orange-500">0.00</p>
+                        </div>`;
+                    break;
+
+                case 'time-unit-calc':
+                    container.innerHTML = `
+                        <h2 class="text-3xl font-extrabold mb-8">Conversor de Tiempo</h2>
+                        <div class="grid grid-cols-3 gap-3 mb-6">
+                            <div class="text-center"><label class="text-[10px] text-gray-500 uppercase">Horas</label><input type="number" id="t-h" class="${inputClass} text-center" value="0"></div>
+                            <div class="text-center"><label class="text-[10px] text-gray-500 uppercase">Min</label><input type="number" id="t-m" class="${inputClass} text-center" value="0"></div>
+                            <div class="text-center"><label class="text-[10px] text-gray-500 uppercase">Seg</label><input type="number" id="t-s" class="${inputClass} text-center" value="0"></div>
+                        </div>
+                        <button onclick="doTimeUnit()" class="${btnClass} bg-cyan-600">Convertir Unidades</button>
+                        <div id="res-time-unit" class="hidden mt-6 space-y-3 animate-fade">
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl">
+                                <span class="text-xs text-gray-400">Segundos totales:</span>
+                                <span id="ut-s" class="font-black text-cyan-400 text-xl"></span>
+                            </div>
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl">
+                                <span class="text-xs text-gray-400">Minutos totales:</span>
+                                <span id="ut-m" class="font-black text-cyan-400 text-xl"></span>
+                            </div>
+                            <div class="flex justify-between items-center p-4 bg-white/5 rounded-2xl">
+                                <span class="text-xs text-gray-400">Horas totales:</span>
+                                <span id="ut-h" class="font-black text-cyan-400 text-xl"></span>
+                            </div>
+                        </div>`;
+                    break;
+            }
+        }
+
+        /* LÓGICA DE HERRAMIENTAS (Sigue intacta y funcional) */
+        function doTax() {
+            const val = parseFloat(document.getElementById('tax-in').value);
+            if(isNaN(val) || val < 0) { document.getElementById('err-tax').classList.remove('hidden'); return; }
+            document.getElementById('err-tax').classList.add('hidden');
+            document.getElementById('res-tax-val').innerText = Math.floor(val * 0.7).toLocaleString();
+            document.getElementById('res-tax').classList.remove('hidden');
+        }
+
+        function addItem() {
+            const list = document.getElementById('item-list');
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.className = "w-full p-4 rounded-2xl mb-4 text-white font-semibold text-lg focus:outline-none item-val";
+            input.placeholder = `Valor del Limited ${list.children.length + 1}`;
+            list.appendChild(input);
+        }
+
+        function doItems() {
+            let total = 0;
+            document.querySelectorAll('.item-val').forEach(el => total += (parseFloat(el.value) || 0));
+            document.getElementById('res-items-val').innerText = total.toLocaleString();
+            document.getElementById('res-items').classList.remove('hidden');
+        }
+
+        function doGoal() {
+            const g = parseFloat(document.getElementById('goal-val').value);
+            const d = parseFloat(document.getElementById('daily-val').value);
+            if(isNaN(g) || isNaN(d) || d <= 0) { document.getElementById('err-goal').classList.remove('hidden'); return; }
+            document.getElementById('err-goal').classList.add('hidden');
+            document.getElementById('res-goal-val').innerText = Math.ceil(g / d).toLocaleString();
+            document.getElementById('res-goal').classList.remove('hidden');
+        }
+
+        function doDevEx() {
+            const val = parseFloat(document.getElementById('dev-in').value);
+            if(isNaN(val)) return;
+            const res = (val * 0.0035).toFixed(2);
+            document.getElementById('res-dev-val').innerText = '$' + parseFloat(res).toLocaleString();
+            document.getElementById('res-dev').classList.remove('hidden');
+        }
+
+        function doPct() {
+            const amt = parseFloat(document.getElementById('pct-amount').value);
+            const pct = parseFloat(document.getElementById('pct-val').value);
+            if(isNaN(amt) || isNaN(pct)) return;
+            const res = (amt * (pct / 100)).toFixed(2);
+            document.getElementById('res-pct-val').innerText = parseFloat(res).toLocaleString();
+            document.getElementById('res-pct').classList.remove('hidden');
+        }
+
+        function doDon() {
+            const amt = parseFloat(document.getElementById('don-amount').value);
+            const fee = parseFloat(document.getElementById('don-fee').value);
+            if(isNaN(amt) || isNaN(fee)) return;
+            const received = Math.floor(amt * (1 - (fee / 100)));
+            document.getElementById('don-formula').innerText = `${amt} R$ - ${fee}% de comisión = ${received} R$`;
+            document.getElementById('res-don-val').innerText = received.toLocaleString();
+            document.getElementById('res-don').classList.remove('hidden');
+        }
+
+        function doConv() {
+            const amt = parseFloat(document.getElementById('conv-amount').value);
+            const rate = parseFloat(document.getElementById('conv-rate').value);
+            if(isNaN(amt) || isNaN(rate)) return;
+            const res = (amt * rate).toFixed(2);
+            document.getElementById('res-conv-val').innerText = parseFloat(res).toLocaleString();
+            document.getElementById('res-conv').classList.remove('hidden');
+        }
+
+        function doTimeUnit() {
+            const h = parseFloat(document.getElementById('t-h').value) || 0;
+            const m = parseFloat(document.getElementById('t-m').value) || 0;
+            const s = parseFloat(document.getElementById('t-s').value) || 0;
+            const totalS = (h * 3600) + (m * 60) + s;
+            document.getElementById('ut-s').innerText = totalS.toLocaleString() + ' s';
+            document.getElementById('ut-m').innerText = (totalS / 60).toFixed(2).toLocaleString() + ' m';
+            document.getElementById('ut-h').innerText = (totalS / 3600).toFixed(2).toLocaleString() + ' h';
+            document.getElementById('res-time-unit').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
